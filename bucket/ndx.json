@@ -1,0 +1,36 @@
+{
+    "version": "0.2.0",
+    "description": "Native Windows GUI client for Neovim, rendered with DirectWrite and Direct2D.",
+    "homepage": "https://github.com/yldm-ai/Ndx",
+    "license": "MIT",
+    "notes": "Tracks published releases including prereleases. Requires nvim.exe on PATH, or configure --neovim-bin. Configuration remains in %LOCALAPPDATA%/Ndx; Neovim configuration is unchanged. Close Ndx before updating.",
+    "depends": "main/neovim",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yldm-ai/Ndx/releases/download/v0.2.0/Ndx-v0.2.0-portable-x64.zip",
+            "hash": "1902e478e560fea537791302522025a3db6c90bc3edc8e5c4175f9bec8ff5c99"
+        }
+    },
+    "bin": "Ndx.exe",
+    "shortcuts": [
+        [
+            "Ndx.exe",
+            "Ndx"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/yldm-ai/Ndx/releases",
+        "script": [
+            "$releases = $page | ConvertFrom-Json",
+            "$releases | Where-Object { !$_.draft } | Select-Object -First 1 -ExpandProperty tag_name"
+        ],
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/yldm-ai/Ndx/releases/download/v$version/Ndx-v$version-portable-x64.zip"
+            }
+        }
+    }
+}

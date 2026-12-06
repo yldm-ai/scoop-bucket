@@ -1,0 +1,31 @@
+{
+    "version": "0.0.2",
+    "description": "Lightweight native Windows keyboard and mouse input overlay.",
+    "homepage": "https://github.com/yldm-ai/DirectKeycast",
+    "license": "Unknown",
+    "notes": "Installs the published 0.0.2 release, which predates the current source tree. Requires Microsoft Visual C++ 2015-2022 x64 Redistributable. Exit the tray process before updating.",
+    "suggest": {
+        "Visual C++ Runtime": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yldm-ai/DirectKeycast/releases/download/0.0.2/directkeycast.exe",
+            "hash": "0f555a1b4e2274fb2f099da6b8db5976fd435b8cdbd9603444469fdc95997662"
+        }
+    },
+    "bin": "directkeycast.exe",
+    "shortcuts": [
+        [
+            "directkeycast.exe",
+            "DirectKeycast"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/yldm-ai/DirectKeycast/releases/download/$version/directkeycast.exe"
+            }
+        }
+    }
+}

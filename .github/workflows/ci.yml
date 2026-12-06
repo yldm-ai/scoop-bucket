@@ -22,13 +22,18 @@ jobs:
           $bucketUri = ([Uri]($PWD.Path + '/')).AbsoluteUri
           & $scoop bucket add yldm $bucketUri
           if ($LASTEXITCODE) { throw 'Adding bucket failed' }
-          foreach ($app in 'dr-reader', 'dr-music', 'dr-dict') {
+          foreach ($file in Get-ChildItem ./bucket/*.json) {
+            $app = $file.BaseName
+            $manifest = Get-Content $file.FullName -Raw | ConvertFrom-Json
             & $scoop install "yldm/$app"
             if ($LASTEXITCODE) { throw "Installing $app failed" }
-            if (!(Test-Path "$env:USERPROFILE/scoop/apps/$app/current/$app.exe")) { throw "Missing $app executable" }
-            if (!(Test-Path "$env:USERPROFILE/scoop/shims/$app.exe")) { throw "Missing $app shim" }
-          }
-          foreach ($title in 'DR Reader', 'DR Music', 'DR Dict') {
-            $menu = [Environment]::GetFolderPath('StartMenu')
-            if (!(Test-Path "$menu/Programs/Scoop Apps/$title.lnk")) { throw "Missing $title shortcut" }
+            foreach ($bin in @($manifest.bin)) {
+              if (!(Test-Path "$env:USERPROFILE/scoop/apps/$app/current/$bin")) { throw "Missing $bin executable" }
+              if (!(Test-Path "$env:USERPROFILE/scoop/shims/$bin")) { throw "Missing $bin shim" }
+            }
+            foreach ($shortcut in $manifest.shortcuts) {
+              $menu = [Environment]::GetFolderPath('StartMenu')
+              $title = $shortcut[1]
+              if (!(Test-Path "$menu/Programs/Scoop Apps/$title.lnk")) { throw "Missing $title shortcut" }
+            }
           }
