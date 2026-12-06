@@ -19,7 +19,8 @@ jobs:
           $ErrorActionPreference = 'Stop'
           Invoke-RestMethod https://get.scoop.sh | Invoke-Expression
           $scoop = "$env:USERPROFILE/scoop/shims/scoop.ps1"
-          & $scoop bucket add yldm $PWD.Path
+          $bucketUri = ([Uri]($PWD.Path + '/')).AbsoluteUri
+          & $scoop bucket add yldm $bucketUri
           if ($LASTEXITCODE) { throw 'Adding bucket failed' }
           foreach ($app in 'dr-reader', 'dr-music', 'dr-dict') {
             & $scoop install "yldm/$app"
