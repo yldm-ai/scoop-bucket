@@ -1,16 +1,13 @@
 {
-    "version": "0.0.2",
+    "version": "1.0.0",
     "description": "Lightweight native Windows keyboard and mouse input overlay.",
     "homepage": "https://github.com/yldm-ai/DirectKeycast",
     "license": "Unknown",
-    "notes": "Installs the published 0.0.2 release, which predates the current source tree. Requires Microsoft Visual C++ 2015-2022 x64 Redistributable. Exit the tray process before updating.",
-    "suggest": {
-        "Visual C++ Runtime": "extras/vcredist2022"
-    },
+    "notes": "Requires Windows 10/11 x64. The C++ runtime is statically linked; no separate Visual C++ Redistributable is required. Settings remain in %LOCALAPPDATA%/DirectKeycast. Exit the tray process before updating.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yldm-ai/DirectKeycast/releases/download/0.0.2/directkeycast.exe",
-            "hash": "0f555a1b4e2274fb2f099da6b8db5976fd435b8cdbd9603444469fdc95997662"
+            "url": "https://github.com/yldm-ai/DirectKeycast/releases/download/1.0.0/directkeycast.exe",
+            "hash": "d37b848c6be66bcd2ead9dac0ff4584a98479cef4afbf498d4a9b8be380ca6ce"
         }
     },
     "bin": "directkeycast.exe",
@@ -24,7 +21,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/yldm-ai/DirectKeycast/releases/download/$version/directkeycast.exe"
+                "url": "https://github.com/yldm-ai/DirectKeycast/releases/download/$version/directkeycast.exe",
+                "hash": {
+                    "url": "https://github.com/yldm-ai/DirectKeycast/releases/download/$version/SHA256SUMS.txt"
+                }
             }
         }
     }

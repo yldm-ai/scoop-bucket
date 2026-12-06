@@ -10,14 +10,14 @@ scoop install yldm/dr-reader yldm/dr-music yldm/dr-dict
 scoop install yldm/directkeycast yldm/ndx
 ```
 
-也可以按需只安装其中一个。支持 Windows 10/11 x64。三个 DR 应用需要 [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)（Windows 11 通常自带）；DirectKeycast 0.0.2 需要 Microsoft Visual C++ 2015–2022 x64 Runtime（可通过 `scoop bucket add extras`、`scoop install extras/vcredist2022` 安装）；Ndx 会自动安装 `main/neovim`。安装会创建开始菜单快捷方式及命令行入口。
+也可以按需只安装其中一个。支持 Windows 10/11 x64。三个 DR 应用需要 [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)（Windows 11 通常自带）；DirectKeycast 1.0.0 已静态链接 C++ 运行库，无需额外运行时；Ndx 会自动安装 `main/neovim`。安装会创建开始菜单快捷方式及命令行入口。
 
 | 软件 | 用途 | 数据目录 |
 | --- | --- | --- |
 | [DR Reader](https://github.com/yldm-ai/dr-reader) | EPUB 阅读、书库、笔记 | `%LOCALAPPDATA%/DRReader` |
 | [DR Music](https://github.com/yldm-ai/dr-music) | 本地音乐、歌词、歌单 | `%APPDATA%/DR Music` |
 | [DR Dict](https://github.com/yldm-ai/dr-dict) | 本地词典、弹窗查词 | `%LOCALAPPDATA%/DRDict` |
-| [DirectKeycast](https://github.com/yldm-ai/DirectKeycast) | 键盘、鼠标输入浮层 | 0.0.2 为旧版，无持久化设置；当前源码使用 `%LOCALAPPDATA%/DirectKeycast` |
+| [DirectKeycast](https://github.com/yldm-ai/DirectKeycast) | 键盘、鼠标输入浮层 | `%LOCALAPPDATA%/DirectKeycast` |
 | [Ndx](https://github.com/yldm-ai/Ndx) | 原生 Neovim 图形客户端 | `%LOCALAPPDATA%/Ndx`；Neovim 使用原有配置 |
 
 更新前退出应用，包括 DR Dict 和 DirectKeycast 的托盘进程，然后运行：
@@ -34,7 +34,7 @@ DR Reader 调用 DR Dict 前，先启动一次 Scoop 安装的 DR Dict，让它�
 
 ## 发布与维护
 
-本桶引用各项目的 GitHub Release，不重新打包程序。DR 应用和 DirectKeycast 跟踪正式版；Ndx 当前仅发布预发布版，因此其清单通过 GitHub Releases API 跟踪最新公开 Release（包括预发布版），不改变上游发布状态。DirectKeycast 暂时提供已发布的 0.0.2，不包含当前源码中的新设置界面和本地未提交修改。
+本桶引用各项目的 GitHub Release，不重新打包程序。DR 应用和 DirectKeycast 跟踪正式版；Ndx 当前仅发布预发布版，因此其清单通过 GitHub Releases API 跟踪最新公开 Release（包括预发布版），不改变上游发布状态。DirectKeycast 提供包含原生设置界面和多行浮层的 1.0.0。
 
 维护方式参考 [ScoopInstaller/BucketTemplate](https://github.com/ScoopInstaller/BucketTemplate)（Unlicense）、[ScoopInstaller/GithubActions](https://github.com/ScoopInstaller/GithubActions)（MIT）及官方 Extras 的便携应用 manifest（包括 `nvy.json` 的单 EXE 分发）；各 manifest 按项目的实际产物结构独立编写。
 
@@ -50,7 +50,7 @@ DR Reader 调用 DR Dict 前，先启动一次 Scoop 安装的 DR Dict，让它�
 | DirectKeycast | `<版本>`（无 `v`） | `directkeycast.exe` |
 | Ndx | `v<版本>` | `Ndx-v<版本>-portable-x64.zip`（程序在 ZIP 根目录） |
 
-三个 DR 项目的 Release 附带 `SHA256SUMS.txt`，格式为 `<SHA256>  <ZIP 文件名>`。DirectKeycast 与 Ndx 的自动更新使用 Scoop 默认机制获取 SHA256（优先使用 GitHub 发布资产的 digest，必要时下载计算），无需增加上游附件。预发布版不会被 `checkver: github` 选中；Ndx 使用前述 API 检查作为例外。改变资产命名或目录结构时需同步调整 manifest。Scoop 使用 manifest 的固定 SHA256 校验下载。
+三个 DR 项目和 DirectKeycast 的 Release 附带 `SHA256SUMS.txt`，格式为 `<SHA256>  <资产文件名>`。Ndx 的自动更新使用 Scoop 默认机制获取 SHA256（优先使用 GitHub 发布资产的 digest，必要时下载计算），无需增加上游附件。预发布版不会被 `checkver: github` 选中；Ndx 使用前述 API 检查作为例外。改变资产命名或目录结构时需同步调整 manifest。Scoop 使用 manifest 的固定 SHA256 校验下载。
 
 本地检查（PowerShell 7，已安装 Scoop）：
 

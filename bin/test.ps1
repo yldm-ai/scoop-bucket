@@ -17,7 +17,7 @@ foreach ($file in Get-ChildItem "$PSScriptRoot/../bucket/*.json") {
     $arch = $manifest.architecture.'64bit'
     $update = $manifest.autoupdate.architecture.'64bit'
     if ($update.url.Replace('$version', $manifest.version) -ne $arch.url) { throw "Autoupdate URL mismatch: $($file.Name)" }
-    $cache = Join-Path $CacheDirectory $file.BaseName
+    $cache = Join-Path $CacheDirectory "$($file.BaseName)/$($manifest.version)"
     New-Item -ItemType Directory -Path $cache -Force | Out-Null
     $zip = Join-Path $cache ([Uri]$arch.url).Segments[-1]
     if (!(Test-Path -LiteralPath $zip)) { Invoke-WebRequest $arch.url -OutFile $zip }
