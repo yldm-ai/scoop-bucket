@@ -1,0 +1,33 @@
+name: Validate and install
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate manifests and release archives
+        shell: pwsh
+        run: ./bin/test.ps1
+      - name: Install with Scoop and verify integration
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-RestMethod https://get.scoop.sh | Invoke-Expression
+          $scoop = "$env:USERPROFILE/scoop/shims/scoop.ps1"
+          & $scoop bucket add yldm $PWD.Path
+          if ($LASTEXITCODE) { throw 'Adding bucket failed' }
+          foreach ($app in 'dr-reader', 'dr-music', 'dr-dict') {
+            & $scoop install "yldm/$app"
+            if ($LASTEXITCODE) { throw "Installing $app failed" }
+            if (!(Test-Path "$env:USERPROFILE/scoop/apps/$app/current/$app.exe")) { throw "Missing $app executable" }
+            if (!(Test-Path "$env:USERPROFILE/scoop/shims/$app.exe")) { throw "Missing $app shim" }
+          }
+          foreach ($title in 'DR Reader', 'DR Music', 'DR Dict') {
+            $menu = [Environment]::GetFolderPath('StartMenu')
+            if (!(Test-Path "$menu/Programs/Scoop Apps/$title.lnk")) { throw "Missing $title shortcut" }
+          }
