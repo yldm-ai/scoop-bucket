@@ -2,7 +2,7 @@
     "version": "0.4.1",
     "description": "Native Windows EPUB reader with a local library, annotations and WebView2 rendering.",
     "homepage": "https://github.com/yldm-ai/dr-reader",
-    "license": "Unknown",
+    "license": "GPL-3.0-only",
     "notes": "Requires Windows 10/11 x64 and Microsoft Edge WebView2 Evergreen Runtime: https://developer.microsoft.com/microsoft-edge/webview2/ . Close the application (including its tray icon) before updating. Existing AppData libraries and settings are retained.",
     "architecture": {
         "64bit": {
