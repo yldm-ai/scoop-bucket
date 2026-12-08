@@ -1,13 +1,13 @@
 {
-    "version": "0.4.1",
+    "version": "0.6.0",
     "description": "Native Windows EPUB reader with a local library, annotations and WebView2 rendering.",
     "homepage": "https://github.com/yldm-ai/dr-reader",
     "license": "GPL-3.0-only",
     "notes": "Requires Windows 10/11 x64 and Microsoft Edge WebView2 Evergreen Runtime: https://developer.microsoft.com/microsoft-edge/webview2/ . Close the application (including its tray icon) before updating. Existing AppData libraries and settings are retained.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yldm-ai/dr-reader/releases/download/v0.4.1/DRReader-v0.4.1-windows-x64.zip",
-            "hash": "986cbd6646e59f2780b7c8bc44bed63d1e128abe482b4a114447b3102d46c1ab",
+            "url": "https://github.com/yldm-ai/dr-reader/releases/download/v0.6.0/DRReader-v0.6.0-windows-x64.zip",
+            "hash": "e6a1ed7e03a85cc15946b727daee95160f19aed1703d2fdeafeb94b3cbc1f9fa",
             "extract_dir": "DRReader"
         }
     },
