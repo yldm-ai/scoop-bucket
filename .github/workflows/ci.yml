@@ -1,7 +1,5 @@
 name: Validate and install
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
